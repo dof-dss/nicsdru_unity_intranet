@@ -1,15 +1,15 @@
 <?php
 
 /**
-* Set Noticeboard content body field to use noticeboard text format.
-*/
+ * Set Noticeboard content body field to use noticeboard text format.
+ */
 
 use Drupal\node\NodeInterface;
 
 /**
-* Implementations of hook_update_N().
-*/
-function uregni_breadcrumbs_update_11001(&$sandbox) {
+ * Implementations of hook_update_N().
+ */
+function uregni_breadcrumbs_update_11002(&$sandbox) {
   $html_format = 'noticeboard';
   $bundle = 'noticeboard';
 
@@ -23,7 +23,6 @@ function uregni_breadcrumbs_update_11001(&$sandbox) {
     $nids = $query->execute();
 
     $sandbox['total'] = count($nids);
-    $sandbox['ids'] = array_chunk($nids, 50);
     $sandbox['current'] = 0;
   }
 
@@ -31,13 +30,13 @@ function uregni_breadcrumbs_update_11001(&$sandbox) {
     $sandbox['#finished'] = 1;
     return;
   }
-
-  $nids = array_shift($sandbox['ids']);
+  
   $nodes = $storage->loadMultiple($nids);
 
   /* @var $node NodeInterface $node */
   foreach ($nodes as $node) {
-
+    // Count every node as processed, including nodes we skip.
+    $sandbox['current']++;
     $current_body_data = $node->get('body')->getValue();
     $current_body_value = $current_body_data[0]['value'];
 
@@ -51,6 +50,5 @@ function uregni_breadcrumbs_update_11001(&$sandbox) {
     $node->save();
 
     $sandbox['current']++;
-
   }
 }
