@@ -1,0 +1,56 @@
+<?php
+
+/**
+* Set Noticeboard content body field to use noticeboard text format.
+*/
+
+use Drupal\node\NodeInterface;
+
+/**
+* Implementations of hook_update_N().
+*/
+function uregni_breadcrumbs_update_11001(&$sandbox) {
+  $html_format = 'noticeboard';
+  $bundle = 'noticeboard';
+
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  // Initialize some variables during the first pass through.
+  if (!isset($sandbox['total'])) {
+    $query = $storage->getQuery()
+      ->condition('type', $bundle)
+      ->accessCheck(FALSE);
+
+    $nids = $query->execute();
+
+    $sandbox['total'] = count($nids);
+    $sandbox['ids'] = array_chunk($nids, 50);
+    $sandbox['current'] = 0;
+  }
+
+  if ($sandbox['total'] == 0) {
+    $sandbox['#finished'] = 1;
+    return;
+  }
+
+  $nids = array_shift($sandbox['ids']);
+  $nodes = $storage->loadMultiple($nids);
+
+  /* @var $node NodeInterface $node */
+  foreach ($nodes as $node) {
+
+    $current_body_data = $node->get('body')->getValue();
+    $current_body_value = $current_body_data[0]['value'];
+
+    $new_body_data = [
+      'value' => $current_body_value,
+      'format' => $html_format,
+    ];
+
+    $node->set('body', $new_body_data);
+
+    $node->save();
+
+    $sandbox['current']++;
+
+  }
+}
