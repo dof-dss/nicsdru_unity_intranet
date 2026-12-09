@@ -31,8 +31,8 @@ settings:
       - undo
       - redo
       - '|'
-      - fullScreen
       - sourceEditing
+      - fullscreen
   plugins:
     ckeditor5_heading:
       enabled_headings:

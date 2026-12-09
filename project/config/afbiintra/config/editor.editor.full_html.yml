@@ -34,8 +34,8 @@ settings:
       - redo
       - '|'
       - specialCharacters
-      - fullScreen
       - sourceEditing
+      - fullscreen
   plugins:
     ckeditor5_heading:
       enabled_headings:
@@ -61,8 +61,6 @@ settings:
         -
           label: Button
           element: '<a class="btn">'
-    linkit_extension:
-      linkit_enabled: false
     media_media:
       allow_view_mode_override: true
 image_upload:

@@ -17,6 +17,7 @@ settings:
       - bulletedList
       - link
       - drupalMedia
+      - fullscreen
   plugins:
     ckeditor5_heading:
       enabled_headings:
