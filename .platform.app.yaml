@@ -179,32 +179,32 @@ relationships:
     nipsintra: 'db:nipsintra'
     nipsintra_solr: 'solr_9_9:nipsintra'
 crons:
-    ppsintra:
-        spec: '10 * * * *'
-        cmd: 'cd web/sites/ppsintra ; drush core-cron'
     logging:
         spec: '*/5 * * * *'
         commands:
             start: '/bin/bash /app/cronjob.sh'
         shutdown_timeout: 290
+    ppsintra:
+        spec: '10 * * * *'
+        cmd: 'drush -l ppsintra core-cron'
     uregniintra:
         spec: '10 * * * *'
-        cmd: 'cd web/sites/uregniintra ; drush core-cron'
+        cmd: 'drush -l uregniintra core-cron'
     pbniintra:
         spec: '10 * * * *'
-        cmd: 'cd web/sites/pbniintra ; drush core-cron'
+        cmd: 'drush -l pbniintra core-cron'
     niaomiintra:
         spec: '10 * * * *'
-        cmd: 'cd web/sites/niaomiintra ; drush core-cron'
+        cmd: 'drush -l niaomiintra core-cron'
     nipbintra:
         spec: '10 * * * *'
-        cmd: 'cd web/sites/nipbintra ; drush core-cron'
+        cmd: 'drush -l nipbintra core-cron'
     afbiintra:
         spec: '10 * * * *'
-        cmd: 'cd web/sites/afbiintra ; drush core-cron'
+        cmd: 'drush -l afbiintra core-cron'
     poniintra:
         spec: '10 * * * *'
-        cmd: 'cd web/sites/poniintra ; drush core-cron'
+        cmd: 'drush -l poniintra core-cron'
     nipsintra:
         spec: '10 * * * *'
-        cmd: 'cd web/sites/nipsintra ; drush core-cron'
+        cmd: 'drush -l nipsintra core-cron'
